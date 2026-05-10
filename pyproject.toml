@@ -1,0 +1,26 @@
+[project]
+name = "coronavirus-tweets-classification"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "kagglehub>=0.3.12",
+    "numpy>=2.2.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.6.0",
+    "tensorboard>=2.19.0",
+    "torch>=2.7.0",
+    "tqdm>=4.67.0",
+    "transformers>=4.51.0",
+]
+
+[project.scripts]
+download-data = "covid_tweets.data:main"
+train-model = "covid_tweets.train:main"
+evaluate-model = "covid_tweets.evaluate:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/covid_tweets"]
